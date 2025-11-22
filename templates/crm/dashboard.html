@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">Customers</h5>
+                <h2>{{ customers_count }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">Leads</h5>
+                <h2>{{ leads_count }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">Opportunities</h5>
+                <h2>{{ opportunities_count }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5 class="card-title">Pending Tasks</h5>
+                <h2>{{ tasks_pending }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Total Pipeline Value</h5>
+                <h3>${{ total_value|floatformat:2 }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Won Value</h5>
+                <h3>${{ won_value|floatformat:2 }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between">
+                <h5>Recent Customers</h5>
+                <a href="{% url 'customer_list' %}" class="btn btn-sm btn-primary">View All</a>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    {% for customer in recent_customers %}
+                    <li class="list-group-item">
+                        <a href="{% url 'customer_detail' customer.pk %}">{{ customer.name }}</a>
+                        <small class="text-muted">{{ customer.email }}</small>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item">No customers yet</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between">
+                <h5>Recent Opportunities</h5>
+                <a href="{% url 'opportunity_list' %}" class="btn btn-sm btn-primary">View All</a>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    {% for opp in recent_opportunities %}
+                    <li class="list-group-item">
+                        <strong>{{ opp.title }}</strong> - ${{ opp.value }}
+                        <br><small class="text-muted">{{ opp.stage }}</small>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item">No opportunities yet</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between">
+                <h5>Upcoming Tasks</h5>
+                <a href="{% url 'task_list' %}" class="btn btn-sm btn-primary">View All</a>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    {% for task in upcoming_tasks %}
+                    <li class="list-group-item">
+                        <strong>{{ task.title }}</strong>
+                        <span class="badge bg-{{ task.priority }}">{{ task.priority }}</span>
+                        {% if task.due_date %}<small class="text-muted">{{ task.due_date|date:"M d, Y" }}</small>{% endif %}
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item">No tasks yet</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

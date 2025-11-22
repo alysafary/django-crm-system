@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Add Opportunity</h2>
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Title *</label>
+                <input type="text" name="title" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Customer *</label>
+                <select name="customer" class="form-select" required>
+                    <option value="">Select Customer</option>
+                    {% for customer in customers %}
+                    <option value="{{ customer.pk }}">{{ customer.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Value *</label>
+                <input type="number" step="0.01" name="value" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Stage</label>
+                <select name="stage" class="form-select">
+                    <option value="prospecting">Prospecting</option>
+                    <option value="qualification">Qualification</option>
+                    <option value="proposal">Proposal</option>
+                    <option value="negotiation">Negotiation</option>
+                    <option value="won">Won</option>
+                    <option value="lost">Lost</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Probability (%)</label>
+                <input type="number" name="probability" class="form-control" min="0" max="100" value="0">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Expected Close Date</label>
+                <input type="date" name="expected_close_date" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="{% url 'opportunity_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

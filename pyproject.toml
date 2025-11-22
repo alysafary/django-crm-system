@@ -1,0 +1,42 @@
+[tool.poetry]
+name = "django-crm"
+version = "0.1.0"
+description = "Django CRM System"
+authors = ["Ali Safari alysafary.dev@gmail.com"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+Django = "^5.2"
+djangorestframework = "^3.15.0"
+Pillow = "10.1.0"
+python-decouple = "3.8"
+psycopg2-binary = "2.9.9"
+
+[tool.poetry.group.dev.dependencies]
+pre-commit = "^3.5.0"
+black = "^23.11.0"
+flake8 = "^6.1.0"
+isort = "^5.12.0"
+
+[tool.black]
+line-length = 88
+target-version = ['py310', 'py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  migrations
+  | staticfiles
+  | venv
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 88
+skip = ["migrations", "venv", "staticfiles"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
